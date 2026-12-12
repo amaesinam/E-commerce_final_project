@@ -1,15 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../config/database.php';
+require_once BASE_PATH . '/app/controllers/AdminController.php';
 
-if (!isset($_SESSION['customer_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-    header("Location: ../login.php");
-    exit();
-}
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: dashboard.php");
-    exit();
-}
-
-header("Location: dashboard.php?message=verification_required", true, 303);
-exit();
+$controller = new AdminController($conn);
+$controller->updatePayment();

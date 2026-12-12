@@ -12,6 +12,10 @@
  * - Navigation structure, Camied Behills International School branding, and official school logo assets.
  * - Cart session structure and role-based menu rules for parents and administrators.
  */
+if (!defined('BASE_PATH')) {
+    define('BASE_PATH', dirname(__DIR__));
+}
+
 if (!function_exists('store_bootstrap_security')) {
     function store_bootstrap_security()
     {
